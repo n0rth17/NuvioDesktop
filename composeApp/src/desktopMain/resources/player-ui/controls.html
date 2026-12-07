@@ -337,10 +337,23 @@
                     <span class="style-label" id="subtitleDelayLabel">Subtitle Delay</span>
                     <div class="style-control-row">
                       <div class="stepper">
-                        <button class="round-step" id="subtitleDelayMinus" type="button">-</button>
-                        <span class="stepper-value" id="subtitleDelayValue">+0.000s</span>
-                        <button class="round-step" id="subtitleDelayPlus" type="button">+</button>
-                      </div>
+                      <button class="round-step subtitle-delay-large-step" id="subtitleDelayMinusLarge" type="button">-0.5s</button>
+                      <button class="round-step" id="subtitleDelayMinus" type="button">-</button>
+
+                      <input
+                        class="stepper-value subtitle-delay-input"
+                        id="subtitleDelayValue"
+                        type="text"
+                        value="+0.000s"
+                        size="7"
+                        inputmode="decimal"
+                        spellcheck="false"
+                        aria-label="Subtitle delay in seconds"
+                      />
+
+                      <button class="round-step" id="subtitleDelayPlus" type="button">+</button>
+                      <button class="round-step subtitle-delay-large-step" id="subtitleDelayPlusLarge" type="button">+0.5s</button>
+                    </div>
                       <button class="panel-button" id="subtitleDelayReset" type="button">Reset</button>
                     </div>
                   </div>

@@ -1251,6 +1251,7 @@ internal fun PlayerScreenRuntime.handlePlayerControlsEvent(type: String, value: 
         }
         "subtitleVisibility" -> playerController?.setSubtitleVisible(value != 0.0)
         "subtitleDelayDelta" -> setSubtitleDelay((subtitleDelayMs + value.toInt()).coerceIn(SUBTITLE_DELAY_MIN_MS, SUBTITLE_DELAY_MAX_MS))
+        "subtitleDelaySet" -> setSubtitleDelay(value.toInt().coerceIn(SUBTITLE_DELAY_MIN_MS, SUBTITLE_DELAY_MAX_MS))
         "subtitleDelayReset" -> setSubtitleDelay(0)
         "subtitleAutoSyncCapture" -> captureSubtitleAutoSyncTime()
         "subtitleAutoSyncReload" -> loadSubtitleAutoSyncCues(force = true)
@@ -1279,7 +1280,7 @@ internal fun PlayerScreenRuntime.handlePlayerControlsEvent(type: String, value: 
         }
         "subtitleBottomOffsetDelta" -> {
             updateActiveSubtitleStyle { style ->
-                style.copy(bottomOffset = (style.bottomOffset + value.toInt()).coerceIn(0, 200))
+                style.copy(bottomOffset = (style.bottomOffset + value.toInt()).coerceIn(-40, 200))
             }
         }
         "subtitleTextColor" -> {

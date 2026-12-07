@@ -121,7 +121,7 @@ internal fun SubtitleAppearanceControls(
                 onStyleChanged(style.copy(appearance = style.appearance.copy(shadowSize = it)))
             }
         }
-        SubtitleValueControl(stringResource(Res.string.compose_player_bottom_offset), style.bottomOffset, 0..200, 5) {
+        SubtitleValueControl(stringResource(Res.string.compose_player_bottom_offset), style.bottomOffset, -40..200, 5) {
             onStyleChanged(style.copy(bottomOffset = it))
         }
     }
